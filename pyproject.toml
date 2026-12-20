@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orderbook"
+version = "0.1.0"
+description = "Limit order book matching engine with price-time priority (pure Python, stdlib only)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Huy Khanh Dang" }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/hkhanh28/orderbook"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6,<1"]
+
+[tool.setuptools]
+packages = ["orderbook"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

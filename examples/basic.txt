@@ -1,0 +1,28 @@
+# Basic demo: every command and the main matching cases.
+PRINT
+LIMIT 1 SELL 101 5
+LIMIT 2 SELL 102 3
+LIMIT 3 SELL 101 2
+LIMIT 4 BUY 99 4
+PRINT
+
+# Partial fill: maker 1 keeps its place with 2 left.
+LIMIT 5 BUY 101 3
+# Sweep: 1 then 3 at 101 (FIFO), then 2 at 102; remainder 3 rests at 102.
+LIMIT 6 BUY 102 10
+PRINT
+LIMIT 7 SELL 105 2   # inline comment
+MARKET 8 SELL 5
+MARKET 9 BUY 4
+CANCEL 4
+CANCEL 4
+CANCEL 7
+CANCEL 999
+LIMIT 1 BUY 100 1
+LIMIT 10 BUY abc 1
+LIMIT 11 SELL 0 5
+MARKET 12 BUY 100 5
+LIMIT 13 buy 100 5
+FOO 1
+PRINT
+MARKET 14 SELL 3

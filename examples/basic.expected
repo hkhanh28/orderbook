@@ -1,0 +1,38 @@
+--- BOOK ---
+------------
+RESTING id=1 qty=5
+RESTING id=2 qty=3
+RESTING id=3 qty=2
+RESTING id=4 qty=4
+--- BOOK ---
+ASK 102 3
+ASK 101 7
+BID 99 4
+------------
+TRADE taker=5 maker=1 side=BUY price=101 qty=3
+TRADE taker=6 maker=1 side=BUY price=101 qty=2
+TRADE taker=6 maker=3 side=BUY price=101 qty=2
+TRADE taker=6 maker=2 side=BUY price=102 qty=3
+RESTING id=6 qty=3
+--- BOOK ---
+BID 102 3
+BID 99 4
+------------
+RESTING id=7 qty=2
+TRADE taker=8 maker=6 side=SELL price=102 qty=3
+TRADE taker=8 maker=4 side=SELL price=99 qty=2
+TRADE taker=9 maker=7 side=BUY price=105 qty=2
+DISCARDED id=9 qty=2
+CANCELLED id=4
+CANCEL_REJECTED id=4
+CANCEL_REJECTED id=7
+CANCEL_REJECTED id=999
+ERROR line=21 order_id 1 was already used
+ERROR line=22 price: expected an integer, got 'abc'
+ERROR line=23 price must be a positive int, got 0
+ERROR line=24 usage: MARKET <id> <BUY|SELL> <qty> (a market order takes no price)
+ERROR line=25 side must be BUY or SELL, got 'buy'
+ERROR line=26 unknown command 'FOO'
+--- BOOK ---
+------------
+DISCARDED id=14 qty=3
